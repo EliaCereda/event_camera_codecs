@@ -14,6 +14,10 @@
 # limitations under the License.
 
 add_compile_options(-Wall -Wextra -Wpedantic -Werror)
+# Demote warnings we can't fix here: the conda macOS toolchain emits an
+# unsupported-platform #warning, and ROS's rosidl_runtime_cpp/traits.hpp uses
+# the C++17-deprecated std::wstring_convert.
+add_compile_options("-Wno-error=#warnings" -Wno-error=deprecated-declarations)
 # find dependencies
 # find_package(MetavisionSDK COMPONENTS driver REQUIRED)
 
